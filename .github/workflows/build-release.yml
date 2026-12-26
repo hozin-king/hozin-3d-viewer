@@ -39,14 +39,14 @@ jobs:
           distribution: temurin
           java-version: "17"
 
-      - name: Pasang Android SDK
+      # Paket disebut eksplisit supaya bawaan setup-android tidak menarik
+      # paket platform yang tidak tersedia. Build hanya butuh
+      # platform/build-tools 34, sama dengan ANDROID_JAR, build-tools,
+      # dan target-sdk di build.sh.
+      - name: Pasang Android SDK 34
         uses: android-actions/setup-android@v3
-
-      - name: Pasang build-tools dan platform
-        shell: bash
-        run: |
-          yes | sdkmanager --licenses >/dev/null || true
-          sdkmanager "platforms;android-34" "build-tools;34.0.0"
+        with:
+          packages: "platform-tools platforms;android-34 build-tools;34.0.0"
 
       - name: Pulihkan keystore dari Secrets
         shell: bash
